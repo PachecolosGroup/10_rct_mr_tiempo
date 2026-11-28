@@ -8,16 +8,21 @@
 .form input[type="text"],
 .form select {
   padding: 1rem;
-  background-color: transparent;
-  border: 0.3rem solid var(--white);
-  color: var(--white);
+  background-color: white;
+  border: 0.3rem solid #d1d5db;
+  color: black;
   font-size: 1.8rem;
   font-weight: 400;
   border-radius: 10px;
 }
 
-.filed ::placeholder {
-  color: var(--white);
+.field ::placeholder {
+  color: #6b7280;
+}
+
+.form select option {
+  color: black;
+  background-color: white;
 }
 
 .submit {
@@ -29,4 +34,5 @@
   text-transform: uppercase;
   cursor: pointer;
   padding: 1rem;
+  border-radius: 10px;
 }
