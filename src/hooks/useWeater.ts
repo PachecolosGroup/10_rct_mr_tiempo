@@ -3,20 +3,6 @@ import type { SearchType } from "../types";
 import { z } from "zod";
 import { useState, useMemo } from "react";
 
-/* import { object, string, number, type InferOutput, parse } from "valibot"; */
-
-// TYPE GUARD O ASSERTION
-/* function isWeatherResponse(weather: unknown): weather is Weather {
-  return (
-    Boolean(weather) &&
-    typeof weather === "object" &&
-    typeof (weather as Weather).name === "string" &&
-    typeof (weather as Weather).main.temp === "number" &&
-    typeof (weather as Weather).main.temp_max === "number" &&
-    typeof (weather as Weather).main.temp_min === "number"
-  );
-} */
-
 //ZOD
 const Weather = z.object({
   name: z.string(),
@@ -27,18 +13,6 @@ const Weather = z.object({
   }),
 });
 export type Weather = z.infer<typeof Weather>;
-
-//// VALIBOT
-/* const WeatherSchema = object({
-  name: string(),
-  main: object({
-    temp: number(),
-    temp_max: number(),
-    temp_min: number(),
-  }),
-});
-type Weather = InferOutput<typeof WeatherSchema>;
- */
 
 const initialState = {
   name: "",
@@ -72,7 +46,7 @@ export default function useWeather() {
       }
 
       ///Comprobar si existe esa ubicacion
-      if (data[0]) {
+      if (!data[0]) {
         setNotFound(true);
         return;
       }
@@ -81,14 +55,6 @@ export default function useWeather() {
 
       const weatherUrl = `https://api.openweathermap.org/data/2.5/weather?lat=${lat}&lon=${lon}&appid=${appId}`;
 
-      // TYPE GUARDS
-      /*       const result = isWeatherResponse(weatherResult);
-      if (result) {
-        console.log(weatherResult.name);
-      } else {
-        console.log("respuesta esta mal formada");
-      } */
-
       //// ZOD
 
       const { data: weatherResult } = await axios.get(weatherUrl);
@@ -96,15 +62,6 @@ export default function useWeather() {
       if (result.success) {
         setWeather(result.data);
       }
-      ////
-
-      ///valibot
-      /*       const result = parse(WeatherSchema, weatherResult);
-      console.log(result);
-
-      if (result) {
-        console.log(result.name);
-      } */
     } catch (error) {
       console.log(error);
     } finally {
