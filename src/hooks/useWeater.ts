@@ -34,18 +34,13 @@ export default function useWeather() {
     const appId = import.meta.env.VITE_API_KEY;
     setLoading(true);
     setWeather(initialState);
+    setNotFound(false);
 
     try {
       const geoUrl = `https://api.openweathermap.org/geo/1.0/direct?q=${search.city},${search.country}&limit=1&appid=${appId}`;
 
       const { data } = await axios.get(geoUrl);
 
-      if (!data.length) {
-        console.log("Ciudad no encontrada");
-        return;
-      }
-
-      ///Comprobar si existe esa ubicacion
       if (!data[0]) {
         setNotFound(true);
         return;
